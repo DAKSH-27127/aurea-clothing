@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREA | Global Haute Couture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #F9F9F9; overflow-x: hidden; }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Glassmorphism Header */
+        .glass { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+        
+        /* Brand Colors */
+        .gold-accent { color: #D4AF37; }
+        .bg-charcoal { background-color: #1A1A1A; }
+        
+        /* Scroll Animation States */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Mega Menu Logic */
+        .mega-menu { display: none; opacity: 0; transform: translateY(10px); transition: 0.3s ease; }
+        .group:hover .mega-menu { display: grid; opacity: 1; transform: translateY(0); }
+
+        /* Sidebar Cart Logic */
+        #cart-sidebar { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        #cart-sidebar.open { transform: translateX(0); }
+        
+        /* Custom Scrollbar for Luxury Feel */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; }
+    </style>
+</head>
+<body>
+
+    <div id="cart-overlay" class="fixed inset-0 bg-black/40 z-[60] hidden transition-opacity"></div>
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-full max-w-md bg-white z-[70] p-8 shadow-2xl flex flex-col">
+        <div class="flex justify-between items-center mb-8 border-b pb-4">
+            <h2 class="serif text-2xl uppercase tracking-tighter">Your Bag (2)</h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 rounded-full transition"><i data-lucide="x"></i></button>
+        </div>
+        <div class="flex-grow overflow-y-auto space-y-6">
+            <div class="flex space-x-4">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=200" class="w-24 h-32 object-cover">
+                <div class="flex-grow">
+                    <h4 class="text-xs font-bold uppercase tracking-widest">Monochrome Wool Coat</h4>
+                    <p class="text-[10px] text-gray-400 mt-1 uppercase">Size: Medium | Color: Charcoal</p>
+                    <p class="text-sm mt-4 font-semibold">$850.00</p>
+                </div>
+            </div>
+            <div class="flex space-x-4">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200" class="w-24 h-32 object-cover">
+                <div class="flex-grow">
+                    <h4 class="text-xs font-bold uppercase tracking-widest">Silk Evening Gown</h4>
+                    <p class="text-[10px] text-gray-400 mt-1 uppercase">Size: Small | Color: Champagne</p>
+                    <p class="text-sm mt-4 font-semibold">$1,200.00</p>
+                </div>
+            </div>
+        </div>
+        <div class="border-t pt-6 mt-6">
+            <div class="flex justify-between mb-6 font-bold uppercase tracking-[0.2em] text-xs">
+                <span>Subtotal</span>
+                <span>$2,050.00</span>
+            </div>
+            <button class="w-full bg-charcoal text-white py-5 uppercase tracking-[0.3em] text-[10px] hover:bg-[#D4AF37] transition-all duration-500">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 glass top-0">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-12">
+                <h1 class="serif text-3xl font-bold tracking-tighter cursor-pointer">AUREA</h1>
+                <div class="hidden md:flex space-x-8 uppercase text-[10px] font-bold tracking-[0.2em] h-20 items-center">
+                    <div class="group h-full flex items-center cursor-pointer">
+                        <span class="hover:text-[#D4AF37] transition">Collections</span>
+                        <div class="mega-menu absolute left-0 top-20 w-full bg-white shadow-2xl p-12 grid grid-cols-4 gap-8 border-t">
+                            <div>
+                                <h3 class="font-black border-b border-gray-100 pb-3 mb-5 text-[9px] tracking-[0.3em] text-gray-400 uppercase">Women</h3>
+                                <ul class="space-y-4 text-gray-600 normal-case font-medium text-sm">
+                                    <li><a href="#" class="hover:text-black hover:translate-x-1 transition-transform inline-block">New Arrivals</a></li>
+                                    <li><a href="#" class="hover:text-black hover:translate-x-1 transition-transform inline-block">Evening & Couture</a></li>
+                                    <li><a href="#" class="hover:text-black hover:translate-x-1 transition-transform inline-block">Handbags</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="font-black border-b border-gray-100 pb-3 mb-5 text-[9px] tracking-[0.3em] text-gray-400 uppercase">Men</h3>
+                                <ul class="space-y-4 text-gray-600 normal-case font-medium text-sm">
+                                    <li><a href="#" class="hover:text-black hover:translate-x-1 transition-transform inline-block">Tailored Suits</a></li>
+                                    <li><a href="#" class="hover:text-black hover:translate-x-1 transition-transform inline-block">Outerwear</a></li>
+                                    <li><a href="#" class="hover:text-black hover:translate-x-1 transition-transform inline-block">Footwear</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-span-2 relative h-56 group/promo overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800" class="w-full h-full object-cover grayscale group-hover/promo:grayscale-0 transition-all duration-1000">
+                                <div class="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-white">
+                                    <span class="serif text-2xl mb-2 italic">Summer 2026</span>
+                                    <span class="border border-white px-4 py-2 uppercase tracking-widest text-[9px] hover:bg-white hover:text-black transition cursor-pointer">View Lookbook</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="hover:text-[#D4AF37] transition">Sustainability</a>
+                    <a href="#" class="hover:text-[#D4AF37] transition">Boutiques</a>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <i data-lucide="search" class="w-5 h-5 cursor-pointer hidden sm:block hover:text-[#D4AF37] transition"></i>
+                <i data-lucide="user" class="w-5 h-5 cursor-pointer hover:text-[#D4AF37] transition"></i>
+                <div class="relative cursor-pointer group" onclick="toggleCart()">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 group-hover:text-[#D4AF37] transition"></i>
+                    <span class="absolute -top-2 -right-2 bg-[#D4AF37] text-white text-[9px] rounded-full px-1.5 py-0.5">2</span>
+                </div>
+                <i data-lucide="menu" class="w-6 h-6 md:hidden cursor-pointer"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="h-screen flex flex-col md:flex-row pt-20">
+        <div class="w-full md:w-1/2 h-full bg-charcoal flex items-center justify-center p-12 text-white relative">
+            <div class="z-10 reveal">
+                <span class="uppercase tracking-[0.5em] text-[9px] mb-8 block gold-accent font-bold">New Season Arrivals</span>
+                <h2 class="serif text-6xl lg:text-8xl mb-8 leading-[0.9]">ESSENCE<br>OF GOLD</h2>
+                <p class="text-gray-400 mb-12 max-w-sm text-sm leading-relaxed font-light">Explore the intersection of architectural precision and fluid movement in our latest collection.</p>
+                <div class="flex space-x-4">
+                    <button class="px-10 py-5 bg-[#D4AF37] text-white uppercase tracking-widest text-[10px] hover:bg-white hover:text-black transition-all duration-500">Shop Women</button>
+                    <button class="px-10 py-5 border border-white/20 text-white uppercase tracking-widest text-[10px] hover:bg-white hover:text-black transition-all duration-500">Shop Men</button>
+                </div>
+            </div>
+        </div>
+        <div class="w-full md:w-1/2 h-full relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070" 
+                 class="w-full h-full object-cover transition-transform duration-[3000ms] hover:scale-110">
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto py-32 px-6 reveal">
+        <div class="flex justify-between items-end mb-20">
+            <div>
+                <h3 class="serif text-4xl mb-4 italic">Season's Highlights</h3>
+                <p class="text-gray-400 uppercase tracking-[0.3em] text-[9px]">Handpicked by our Creative Directors</p>
+            </div>
+            <button class="text-[10px] uppercase tracking-widest border-b border-black pb-2 hover:text-[#D4AF37] hover:border-[#D4AF37] transition">Discover More</button>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-20">
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <button class="absolute bottom-0 left-0 w-full bg-white/95 backdrop-blur-md py-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 text-[10px] uppercase font-black tracking-[0.3em]">Add to Bag +</button>
+                </div>
+                <h4 class="text-[11px] uppercase tracking-[0.2em] mb-2 font-bold">Monochrome Wool Coat</h4>
+                <p class="text-gray-500 text-xs">$850.00</p>
+            </div>
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <button class="absolute bottom-0 left-0 w-full bg-white/95 backdrop-blur-md py-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 text-[10px] uppercase font-black tracking-[0.3em]">Add to Bag +</button>
+                </div>
+                <h4 class="text-[11px] uppercase tracking-[0.2em] mb-2 font-bold">Champagne Evening Gown</h4>
+                <p class="text-gray-500 text-xs">$1,200.00</p>
+            </div>
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <button class="absolute bottom-0 left-0 w-full bg-white/95 backdrop-blur-md py-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 text-[10px] uppercase font-black tracking-[0.3em]">Add to Bag +</button>
+                </div>
+                <h4 class="text-[11px] uppercase tracking-[0.2em] mb-2 font-bold">Classic Leather Tote</h4>
+                <p class="text-gray-500 text-xs">$640.00</p>
+            </div>
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1509319117193-57bab727e09d?w=800" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <button class="absolute bottom-0 left-0 w-full bg-white/95 backdrop-blur-md py-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 text-[10px] uppercase font-black tracking-[0.3em]">Add to Bag +</button>
+                </div>
+                <h4 class="text-[11px] uppercase tracking-[0.2em] mb-2 font-bold">Obsidian Eyewear</h4>
+                <p class="text-gray-500 text-xs">$320.00</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-40 reveal">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <span class="gold-accent uppercase tracking-[0.5em] text-[10px] mb-8 block font-bold">Sustainability & Craft</span>
+            <h2 class="serif text-5xl md:text-7xl mb-12 leading-tight">The future of luxury is circular.</h2>
+            <p class="text-gray-400 text-lg md:text-xl leading-relaxed mb-16 font-light italic">
+                "Our mission is to create timeless beauty without compromise. From carbon-neutral logistics to ethical artisan partnerships, Aurea defines the new standard of conscious fashion."
+            </p>
+            <div class="flex flex-wrap justify-center gap-12 md:gap-24 border-t border-gray-100 pt-16">
+                <div class="text-center">
+                    <p class="serif text-4xl mb-2">12</p>
+                    <p class="text-[9px] uppercase tracking-[0.3em] text-gray-400">Global Ateliers</p>
+                </div>
+                <div class="text-center">
+                    <p class="serif text-4xl mb-2">100%</p>
+                    <p class="text-[9px] uppercase tracking-[0.3em] text-gray-400">Organic Silk</p>
+                </div>
+                <div class="text-center">
+                    <p class="serif text-4xl mb-2">0</p>
+                    <p class="text-[9px] uppercase tracking-[0.3em] text-gray-400">Waste Policy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-charcoal text-white pt-32 pb-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+            <div>
+                <h1 class="serif text-4xl font-bold mb-8">AUREA</h1>
+                <p class="text-gray-500 text-xs leading-loose tracking-wide mb-8">Redefining high-fashion for a global generation through sustainable innovation and timeless design.</p>
+                <div class="flex space-x-6">
+                    <i data-lucide="instagram" class="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition"></i>
+                    <i data-lucide="facebook" class="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition"></i>
+                    <i data-lucide="youtube" class="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition"></i>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-[10px] font-black uppercase tracking-[0.4em] mb-10 text-white/40">Services</h5>
+                <ul class="text-gray-400 text-[11px] space-y-5 uppercase tracking-widest font-medium">
+                    <li><a href="#" class="hover:text-white transition">Shipping & Returns</a></li>
+                    <li><a href="#" class="hover:text-white transition">Personal Styling</a></li>
+                    <li><a href="#" class="hover:text-white transition">Size Guide</a></li>
+                    <li><a href="#" class="hover:text-white transition">Track Order</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-[10px] font-black uppercase tracking-[0.4em] mb-10 text-white/40">Corporate</h5>
+                <ul class="text-gray-400 text-[11px] space-y-5 uppercase tracking-widest font-medium">
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-white transition">Press</a></li>
+                    <li><a href="#" class="hover:text-white transition">Store Locator</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-[10px] font-black uppercase tracking-[0.4em] mb-10 text-white/40">Newsletter</h5>
+                <p class="text-gray-500 text-xs mb-8">Subscribe to receive private collection previews.</p>
+                <div class="flex border-b border-gray-700 pb-2">
+                    <input type="email" placeholder="Email Address" class="bg-transparent outline-none flex-grow text-xs uppercase tracking-widest">
+                    <button class="gold-accent font-bold text-[10px] uppercase tracking-widest hover:text-white transition">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-12 text-center">
+            <p class="text-gray-600 text-[9px] uppercase tracking-[0.4em]">© 2026 Aurea International. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Cart Toggle Logic
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+
+        function toggleCart() {
+            cartSidebar.classList.toggle('open');
+            cartOverlay.classList.toggle('hidden');
+            // Prevent body scroll when cart is open
+            document.body.style.overflow = cartSidebar.classList.contains('open') ? 'hidden' : 'auto';
+        }
+
+        cartOverlay.addEventListener('click', toggleCart);
+
+        // Intersection Observer (The Scroll Animation Engine)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Target all sections with the 'reveal' class
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
